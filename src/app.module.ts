@@ -20,9 +20,20 @@ import { File } from './file-upload/entities/file.entity';
 import { EventsModule } from './events/events.module';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { EventModule } from './event/event.module';
+import { VehiclesModule } from './vehicles/vehicles.module';
+import { TelemetryModule } from './telemetry/telemetry.module';
+import { TripsModule } from './trips/trips.module';
+import { Vehicle } from './vehicles/entities/vehicle.entity';
+import { Trip } from './trips/entities/trip.entity';
+import { RawTelemetry } from './telemetry/entities/telemetry.entity';
+import { ScheduleModule } from '@nestjs/schedule';
+import { Driver } from './vehicles/entities/driver.entity';
+import { Alert } from './trips/entities/alert.entity';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
+    EventEmitterModule.forRoot(),
     ThrottlerModule.forRoot({
       throttlers: [
         {
@@ -64,7 +75,18 @@ import { EventModule } from './event/event.module';
           : false,
       autoLoadEntities: true,
       synchronize: true, // dev mode only
-      entities: [Post, Role, Auth, User, File],
+      entities: [
+        Post,
+        Role,
+        Auth,
+        User,
+        File,
+        Vehicle,
+        RawTelemetry,
+        Trip,
+        Driver,
+        Alert,
+      ],
     }),
 
     CacheModule.register({
@@ -79,6 +101,9 @@ import { EventModule } from './event/event.module';
     FileUploadModule,
     EventsModule,
     EventModule,
+    VehiclesModule,
+    TelemetryModule,
+    TripsModule,
   ],
   controllers: [AppController],
   providers: [
